@@ -5,7 +5,7 @@
  * start. Refuses once two active Super Admins exist — after that, people are
  * added and roles granted inside the ERP, with approvals.
  *
- *   ERP_ADMIN_PASSWORD='<12+ chars>' node scripts/erp-create-admin.js --email you@company.com --name "Your Name"
+ *   ERP_ADMIN_PASSWORD='<8+ chars>' node scripts/erp-create-admin.js --email you@company.com --name "Your Name"
  *
  * The password is read from the environment so it never appears in shell history
  * as an argument. Turn on two-factor sign-in right after the first login: approvals

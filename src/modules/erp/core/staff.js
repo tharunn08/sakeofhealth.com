@@ -274,7 +274,7 @@ async function addSecondSuperAdmin(tx, actor, principal, b) {
   if (!name) throw fail(400, 'Name is required');
   if (!EMAIL.test(email)) throw fail(400, 'A valid e-mail is required');
   if (String(b.password || '') !== String(b.confirmPassword || '')) throw fail(400, 'The two passwords do not match');
-  const hash = security.hashPassword(b.password);               // 12+ characters
+  const hash = security.hashPassword(b.password);               // 8+ characters
   let r;
   try {
     r = await tx.query('INSERT INTO b2b_staff (name, email, password_hash, created_by, must_change_password) VALUES (?, ?, ?, ?, 1)', [name, email, hash, actor.id]);

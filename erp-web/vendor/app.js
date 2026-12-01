@@ -43,7 +43,7 @@
     var invite = new URLSearchParams(location.search).get('invite');
     var box = el('div', { class: 'panel login' }, [el('h1', { text: invite ? 'Set your password' : 'Manufacturer & supplier sign-in' }), error ? msg('err', error) : null]);
     if (invite) {
-      var np = field('New password (12+ characters)', { type: 'password', autocomplete: 'new-password' });
+      var np = field('New password (8+ characters)', { type: 'password', autocomplete: 'new-password' });
       box.appendChild(np.node);
       box.appendChild(btn('Activate account', function () {
         api('POST', '/invite/accept', { token: invite, password: np.input.value }).then(function () { history.replaceState(null, '', location.pathname); root.replaceChildren(msg('ok', 'Done — your account is ready. Taking you to the sign-in page…')); setTimeout(function () { toSignIn(); }, 1500); })
@@ -69,7 +69,7 @@
       fssaiLicence: field('FSSAI licence no.'), fssaiValidTo: field('FSSAI valid to', { type: 'date' }), categoriesNote: field('What you supply (categories)') };
     var a = { line1: field('Address *'), city: field('City *'), pincode: field('PIN code *', { inputmode: 'numeric', maxlength: '6' }) }, st = stateSelect('State *');
     var u = { name: field('Your name *'), email: field('E-mail * (you sign in with this)', { type: 'email', autocomplete: 'username' }), mobile: field('Mobile *', { inputmode: 'numeric', maxlength: '10' }),
-      password: field('Password * (12+ characters, letters and a number)', { type: 'password', autocomplete: 'new-password' }) };
+      password: field('Password * (8+ characters, letters and a number)', { type: 'password', autocomplete: 'new-password' }) };
     var caps = CAPS.map(function (c) { var i = el('input', { type: 'checkbox', value: c[0], 'aria-label': c[1] }); return { node: el('label', { class: 'chk' }, [i, ' ' + c[1]]), input: i }; });
     var out = el('div');
     function group(title, kids) { return el('fieldset', {}, [el('legend', { text: title })].concat(kids)); }

@@ -255,18 +255,18 @@
     api('GET', '/staff-super-admins').then(function (sa) {
       if (!sa.canAddSecond) return;
       var f = { name: el('input', { autocomplete: 'off' }), email: el('input', { type: 'email', autocomplete: 'off' }),
-        password: el('input', { type: 'password', autocomplete: 'new-password', minlength: '12' }),
-        confirmPassword: el('input', { type: 'password', autocomplete: 'new-password', minlength: '12' }), reason: el('input', { placeholder: 'Optional' }) };
+        password: el('input', { type: 'password', autocomplete: 'new-password', minlength: '8' }),
+        confirmPassword: el('input', { type: 'password', autocomplete: 'new-password', minlength: '8' }), reason: el('input', { placeholder: 'Optional' }) };
       var out = el('div');
       second.appendChild(el('section', { class: 'panel' }, [el('h2', { text: 'Add the second Super Admin' }),
         el('p', { class: 'note', text: 'You are the only Super Admin, and nobody can approve their own request. Ordinary roles you can give yourself below; ' +
           'giving the Super Admin role, and other admin-level changes, needs a second Super Admin. Add one here, a person you trust. ' +
-          'Their password must be at least 12 characters; they choose their own at first sign-in. This is recorded in the audit log.' }),
+          'Their password must be at least 8 characters; they choose their own at first sign-in. This is recorded in the audit log.' }),
         el('div', { class: 'row' }, [el('label', {}, ['Name', f.name]), el('label', {}, ['E-mail', f.email])]),
-        el('div', { class: 'row' }, [el('label', {}, ['Temporary password (12+ characters)', f.password]), el('label', {}, ['Repeat password', f.confirmPassword])]),
+        el('div', { class: 'row' }, [el('label', {}, ['Temporary password (8+ characters)', f.password]), el('label', {}, ['Repeat password', f.confirmPassword])]),
         el('div', { class: 'row' }, [el('label', {}, ['Reason', f.reason]), el('button', { class: 'btn primary', type: 'button', text: 'Add Super Admin', on: { click: function () {
           if (f.password.value !== f.confirmPassword.value) { out.replaceChildren(msg('err', 'The two passwords do not match.')); return; }
-          if (f.password.value.length < 12) { out.replaceChildren(msg('err', 'The password must be at least 12 characters.')); return; }
+          if (f.password.value.length < 8) { out.replaceChildren(msg('err', 'The password must be at least 8 characters.')); return; }
           api('POST', '/staff-super-admins', { name: f.name.value, email: f.email.value, password: f.password.value, confirmPassword: f.confirmPassword.value, reason: f.reason.value })
             .then(function (r) { f.password.value = ''; f.confirmPassword.value = ''; out.replaceChildren(msg('ok', 'Super Admin added: ' + r.email + '. They sign in at /login and choose their own password.')); setTimeout(function () { show('staff'); }, 2500); })
             .catch(function (e) { out.replaceChildren(msg('err', e.message)); });
@@ -278,7 +278,7 @@
       var kind = el('select', { 'aria-label': 'Job' }, [['salesman', 'Salesman'], ['delivery', 'Delivery staff'], ['event', 'Event staff']]
         .filter(function (o) { return o[0] !== 'salesman' || has('core.staff.edit'); }).map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
       var g = { name: el('input', { autocomplete: 'off' }), email: el('input', { type: 'email', autocomplete: 'off' }), mobile: el('input', { inputmode: 'numeric', maxlength: '10' }),
-        password: el('input', { type: 'password', autocomplete: 'new-password', minlength: '12' }), confirmPassword: el('input', { type: 'password', autocomplete: 'new-password', minlength: '12' }),
+        password: el('input', { type: 'password', autocomplete: 'new-password', minlength: '8' }), confirmPassword: el('input', { type: 'password', autocomplete: 'new-password', minlength: '8' }),
         employeeCode: el('input', {}), terr: el('select', { 'aria-label': 'Home territory' }, [el('option', { value: '', text: 'None' })]),
         wh: el('select', { 'aria-label': 'Ships from warehouse' }, [el('option', { value: '', text: 'Default' })]), cash: el('input', { inputmode: 'decimal', value: '20000' }) };
       var salesRow = el('div', { class: 'row' }, [el('label', {}, ['Employee code', g.employeeCode]), el('label', {}, ['Home territory', g.terr]), el('label', {}, ['Ships from warehouse', g.wh]), el('label', {}, ['Cash limit (₹)', g.cash])]);
@@ -294,13 +294,13 @@
       fs.appendChild(el('section', { class: 'panel' }, [el('h2', { text: 'Add a salesman, delivery person or event staff' }),
         el('p', { class: 'note', text: 'Creates the account, gives the role and, for a salesman, the salesman record. The role is given at once when your own access covers it; ' +
           'otherwise it waits under Administration → Approvals. They sign in at sakeofhealth.com/login and open the Field app on their phone. ' +
-          'The temporary password must be 12+ characters; they choose their own at first sign-in.' }),
+          'The temporary password must be 8+ characters; they choose their own at first sign-in.' }),
         el('div', { class: 'row' }, [el('label', {}, ['Job', kind]), el('label', {}, ['Name', g.name]), el('label', {}, ['E-mail', g.email]), el('label', {}, ['Mobile', g.mobile])]),
-        el('div', { class: 'row' }, [el('label', {}, ['Temporary password (12+ characters)', g.password]), el('label', {}, ['Repeat password', g.confirmPassword])]),
+        el('div', { class: 'row' }, [el('label', {}, ['Temporary password (8+ characters)', g.password]), el('label', {}, ['Repeat password', g.confirmPassword])]),
         salesRow,
         el('div', { class: 'row' }, [el('button', { class: 'btn primary', type: 'button', text: 'Add', on: { click: function () {
           if (g.password.value !== g.confirmPassword.value) { fout.replaceChildren(msg('err', 'The two passwords do not match.')); return; }
-          if (g.password.value.length < 12) { fout.replaceChildren(msg('err', 'The password must be at least 12 characters.')); return; }
+          if (g.password.value.length < 8) { fout.replaceChildren(msg('err', 'The password must be at least 8 characters.')); return; }
           var body = { kind: kind.value, name: g.name.value, email: g.email.value, mobile: g.mobile.value || undefined, password: g.password.value, confirmPassword: g.confirmPassword.value };
           if (kind.value === 'salesman') Object.assign(body, { employeeCode: g.employeeCode.value, homeTerritoryId: Number(g.terr.value) || null, defaultWarehouseId: Number(g.wh.value) || null, cashLimit: g.cash.value });
           api('POST', '/field-staff', body).then(function (r) {
@@ -359,7 +359,7 @@
         var n = el('input', { 'aria-label': 'Name' }), e = el('input', { type: 'email', 'aria-label': 'E-mail' }), m = el('input', { inputmode: 'numeric', 'aria-label': 'Mobile' }),
           p = el('input', { type: 'password', autocomplete: 'new-password', 'aria-label': 'Initial password' }), out = el('div');
         box.appendChild(el('section', { class: 'panel' }, [el('h2', { text: 'Add a staff member' }), el('div', { class: 'row' }, [
-          el('label', {}, ['Name', n]), el('label', {}, ['E-mail', e]), el('label', {}, ['Mobile (optional)', m]), el('label', {}, ['Initial password (12+ characters)', p]),
+          el('label', {}, ['Name', n]), el('label', {}, ['E-mail', e]), el('label', {}, ['Mobile (optional)', m]), el('label', {}, ['Initial password (8+ characters)', p]),
           el('button', { class: 'btn primary', type: 'button', text: 'Add', on: { click: function () {
             api('POST', '/staff', { name: n.value, email: e.value, mobile: m.value || null, password: p.value }).then(function () { show('staff'); }).catch(function (x) { out.replaceChildren(msg('err', x.message)); });
           } } })]), out, el('p', { class: 'note', text: 'New people have no access until they are given a role.' })]));
@@ -422,7 +422,7 @@
     main.appendChild(el('h1', { text: 'My account' }));
     var out = el('div'); main.appendChild(out);
     var cur = el('input', { type: 'password', autocomplete: 'current-password' }), nw = el('input', { type: 'password', autocomplete: 'new-password' });
-    main.appendChild(el('section', { class: 'panel' }, [el('h2', { text: 'Password' }), el('div', { class: 'row' }, [el('label', {}, ['Current password', cur]), el('label', {}, ['New password (12+ characters)', nw]),
+    main.appendChild(el('section', { class: 'panel' }, [el('h2', { text: 'Password' }), el('div', { class: 'row' }, [el('label', {}, ['Current password', cur]), el('label', {}, ['New password (8+ characters)', nw]),
       el('button', { class: 'btn', type: 'button', text: 'Change', on: { click: function () {
         api('POST', '/me/password', { currentPassword: cur.value, newPassword: nw.value }).then(function () { logout(); }).catch(function (e) { out.replaceChildren(msg('err', e.message)); });
       } } })])]));

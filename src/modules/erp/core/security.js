@@ -9,7 +9,7 @@ const config = require('../config.js');
 
 function hashPassword(password) {
   const p = String(password || '');
-  if (p.length < 12) throw Object.assign(new Error('Password must be at least 12 characters'), { status: 400, expose: true });
+  if (p.length < 8) throw Object.assign(new Error('Password must be at least 8 characters'), { status: 400, expose: true });
   const salt = crypto.randomBytes(16).toString('hex');
   return 'scrypt:' + salt + ':' + crypto.scryptSync(p, salt, 64).toString('hex');
 }

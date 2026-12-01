@@ -91,7 +91,7 @@
   function askNewPassword(voluntary) {
     document.getElementById('credentials').hidden = true;
     changeBox.hidden = false;
-    if (voluntary) document.getElementById('changeWhy').textContent = 'Choose your new password (at least 12 characters, letters and a number). It replaces the current one for every part of your account.';
+    if (voluntary) document.getElementById('changeWhy').textContent = 'Choose your new password (at least 8 characters, letters and a number). It replaces the current one for every part of your account.';
     show(voluntary ? 'Changing the password for ' + document.getElementById('email').value.trim() + '.' : 'Please choose your own password to continue.', 'warn');
     document.getElementById('newPassword').focus();
   }

@@ -133,10 +133,10 @@ async function signIn(input, sources) {
   return { status: 401, body: GENERIC };
 }
 
-/** New-password rule shared by every store (the strictest existing one: ERP's 12 characters). */
+/** New-password rule shared by every store: 8+ characters (the owner's choice, 1 Dec 2026), letters and a number. */
 function newPasswordProblem(current, next) {
   const n = String(next || '');
-  if (n.length < 12) return 'Choose a password of at least 12 characters.';
+  if (n.length < 8) return 'Choose a password of at least 8 characters.';
   if (n === String(current || '')) return 'Choose a new password, different from the temporary one.';
   if (!/[A-Za-z]/.test(n) || !/[0-9]/.test(n)) return 'Use letters and at least one number.';
   return null;

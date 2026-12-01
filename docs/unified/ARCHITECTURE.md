@@ -264,6 +264,10 @@ trade portal.
   offline sync 60/min.
 * Every write is audited in the hash-chained audit log; invoices and ledger rows are insert-only.
 * Secrets only from environment variables (`.env.example` lists names, never values).
+* Passwords: at least 8 characters for every account (staff, salesmen, delivery, suppliers, shop and business
+  accounts); a new password chosen on `/login` also needs letters and a number. The owner lowered the staff minimum
+  from 12 to 8 on 1 Dec 2026. Accounts still lock after repeated wrong passwords, and sensitive permissions still need
+  two-factor sign-in.
 
 ## 9a. One sign-in page (2026-11-26)
 

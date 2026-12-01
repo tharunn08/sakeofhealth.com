@@ -100,7 +100,7 @@ async function complete(token, newPassword, ctx, deps) {
   const expired = fail(400, 'This reset link has expired or was already used. Ask for a new one.', 'bad_link');
   if (!parsed) throw expired;
   const security = require('../modules/erp/core/security.js');
-  const hash = security.hashPassword(newPassword);              // 12+ characters, else 400
+  const hash = security.hashPassword(newPassword);              // 8+ characters, else 400
   const db = deps.db || require('../db/connection.js');
   const run = deps.transaction || function (fn) { return db.transaction(fn); };
   return run(async function (tx) {

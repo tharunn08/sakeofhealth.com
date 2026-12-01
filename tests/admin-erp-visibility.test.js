@@ -121,7 +121,7 @@ function fakeTx(state) {
   };
 }
 
-test('second Super Admin: only a Super Admin, only while fewer than two exist; 12+ characters; must change at first sign-in; audited', async (t) => {
+test('second Super Admin: only a Super Admin, only while fewer than two exist; 8+ characters; must change at first sign-in; audited', async (t) => {
   const audit = require('../src/modules/erp/core/audit.js');
   const staff = require('../src/modules/erp/core/staff.js');
   const security = require('../src/modules/erp/core/security.js');
@@ -143,7 +143,7 @@ test('second Super Admin: only a Super Admin, only while fewer than two exist; 1
 
   await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 2 }), actor, owner, body), /Two Super Admins already exist/);
   await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1 }), actor, { id: 9, roles: ['business_admin'], permissions: new Set(['core.staff.create']) }, body), /Only a Super Admin/);
-  await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1 }), actor, owner, Object.assign({}, body, { password: 'TeMP@2026', confirmPassword: 'TeMP@2026' })), /at least 12 characters/);
+  await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1 }), actor, owner, Object.assign({}, body, { password: 'TeMP@26', confirmPassword: 'TeMP@26' })), /at least 8 characters/);
   await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1 }), actor, owner, Object.assign({}, body, { confirmPassword: 'other-password-1' })), /do not match/);
   await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1 }), actor, owner, Object.assign({}, body, { email: 'not-an-email' })), /valid e-mail/);
   await assert.rejects(staff.addSecondSuperAdmin(fakeTx({ count: 1, dup: true }), actor, owner, body), /already exists/);
