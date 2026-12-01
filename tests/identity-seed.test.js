@@ -142,8 +142,10 @@ test('sign-in: a disabled or locked business login is reported only when nothing
   assert.strictEqual((await signIn(input, { staff: () => ({ ok: true, token: 't', user: {} }), customer: NO, business: fail(429) })).status, 200);
 });
 
-test('new password rule: 12+ characters, letters and a number, not the temporary one', () => {
-  assert.match(newPasswordProblem('Old-temporary-1', 'short1'), /12/);
+test('new password rule: 8+ characters, letters and a number, not the temporary one', () => {
+  assert.match(newPasswordProblem('Old-temporary-1', 'short1'), /8 characters/);
+  assert.match(newPasswordProblem('Old-temporary-1', 'Garden7'), /8 characters/);   // 7 is too short
+  assert.strictEqual(newPasswordProblem('Old-temporary-1', 'Garden27'), null);       // 8 is enough
   assert.match(newPasswordProblem('Old-temporary-1', 'Old-temporary-1'), /different/);
   assert.match(newPasswordProblem('x', 'onlyletterspassword'), /number/);
   assert.strictEqual(newPasswordProblem('Old-temporary-1', 'My-own-garden-2027'), null);

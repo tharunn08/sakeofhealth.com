@@ -83,3 +83,18 @@ test('the field app, business portal, supplier portal and the shop\'s My Account
   const pin = m.repins[m.repins.length - 1];
   assert.match(pin.by, /one sign-in page/); assert.equal(pin.changes[0].file, 'frontend/account.html');
 });
+
+test('password minimum is 8 characters everywhere (owner decision, 1 Dec 2026): the rules and every screen say the same', () => {
+  const { newPasswordProblem } = require('../src/platform/auth.js');
+  const security = require('../src/modules/erp/core/security.js');
+  assert.match(newPasswordProblem('Temp-old-1', 'Abcde12'), /at least 8 characters/);
+  assert.equal(newPasswordProblem('Temp-old-1', 'Abcdef12'), null);
+  assert.throws(() => security.hashPassword('Abcde12'), /at least 8 characters/);
+  assert.match(security.hashPassword('Abcdef12'), /^scrypt:/);
+  for (const f of ['platform-web/login.html', 'platform-web/login.js', 'erp-web/admin/app.js', 'erp-web/vendor/app.js']) {
+    const src = read(f);
+    assert.doesNotMatch(src, /12\+ characters|at least 12 characters|minlength[=:] ?['"]12['"]/, f + ' still asks for 12 characters');
+  }
+  assert.match(read('platform-web/login.html'), /at least 8 characters/);
+  assert.match(read('erp-web/admin/app.js'), /Temporary password \(8\+ characters\)/);
+});

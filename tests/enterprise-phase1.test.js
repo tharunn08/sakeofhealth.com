@@ -281,7 +281,7 @@ test('reset password: sets the new hash, ends sessions, clears lock-out and the 
   };
   const deps = { transaction: (fn) => fn(tx), clearMustChange: async (id) => cleared.push(id), audit: async (e, id) => audits.push([e.action, id]) };
   const tok = reset.makeToken(row, now);
-  await assert.rejects(reset.complete(tok, 'short', {}, deps), /at least 12/);
+  await assert.rejects(reset.complete(tok, 'short', {}, deps), /at least 8/);
   const r = await reset.complete(tok, 'New-Password-2026', {}, deps);
   assert.deepEqual(r, { ok: true, email: 'asha@example.com' });
   assert.match(writes[0][0], /token_version = token_version \+ 1, failed_logins = 0, locked_until = NULL/);

@@ -28,8 +28,10 @@ test('ERP is inert unless B2B_ENABLED and ERP_ENABLED are both true', () => {
   } finally { process.env.B2B_ENABLED = save[0]; process.env.ERP_ENABLED = save[1]; }
 });
 
-test('passwords: scrypt, 12+ characters, wrong password fails', () => {
-  assert.throws(() => security.hashPassword('short'), /12 characters/);
+test('passwords: scrypt, 8+ characters, wrong password fails', () => {
+  assert.throws(() => security.hashPassword('short'), /8 characters/);
+  assert.throws(() => security.hashPassword('Abc-123'), /8 characters/);       // 7 is too short
+  assert.match(security.hashPassword('Abcd-123'), /^scrypt:/);                 // 8 is enough
   const h = security.hashPassword('correct horse battery');
   assert.match(h, /^scrypt:[0-9a-f]{32}:[0-9a-f]{128}$/);
   assert.equal(security.verifyPassword('correct horse battery', h), true);

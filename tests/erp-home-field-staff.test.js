@@ -163,7 +163,7 @@ test('add a salesman, delivery person or event staff in one step: account, role 
   await assert.rejects(staff.addFieldStaff(fakeTx({}), actor, noEdit, Object.assign({ kind: 'salesman' }, base)), /core\.staff\.edit/);
   await assert.rejects(staff.addFieldStaff(fakeTx({}), actor, owner, Object.assign({}, base, { kind: 'manager' })), /Choose salesman, delivery or event staff/);
   await assert.rejects(staff.addFieldStaff(fakeTx({}), actor, owner, Object.assign({ kind: 'delivery' }, base, { confirmPassword: 'x' })), /do not match/);
-  await assert.rejects(staff.addFieldStaff(fakeTx({}), actor, owner, Object.assign({ kind: 'delivery' }, base, { password: 'TeMP@2026', confirmPassword: 'TeMP@2026' })), /at least 12 characters/);
+  await assert.rejects(staff.addFieldStaff(fakeTx({}), actor, owner, Object.assign({ kind: 'delivery' }, base, { password: 'TeMP@26', confirmPassword: 'TeMP@26' })), /at least 8 characters/);
   await assert.rejects(staff.addFieldStaff(fakeTx({ dup: true }), actor, owner, Object.assign({ kind: 'delivery' }, base)), /already exists/);
 });
 
